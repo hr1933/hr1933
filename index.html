@@ -75,6 +75,18 @@
         li { margin-bottom: 10px; }
         li a, p a { display: inline-block; padding: 2px 0; }
         hr { border: 0; height: 1px; background: var(--border); margin: 28px 0; }
+        details { margin: 10px 0; }
+        summary {
+            cursor: pointer;
+            color: var(--link);
+            list-style: none;
+            padding: 2px 0;
+            transition: color 0.2s;
+        }
+        summary:hover { color: var(--link-hover); }
+        summary::-webkit-details-marker { display: none; }
+        summary::before { content: "▸ "; }
+        details[open] summary::before { content: "▾ "; }
         .footer {
             margin-top: auto;
             padding-top: 30px;
@@ -104,14 +116,19 @@
             <li>回到我的 <a href="https://github.com/hr1933/hr1933" target="_blank" rel="noopener noreferrer">GitHub 仓库主页</a></li>
             <li>访问我的 <a href="https://github.com/hr1933" target="_blank" rel="noopener noreferrer">GitHub 个人资料</a></li>
             <li>搜索 <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a></li>
-            <li>这里！<a href="https://hr1933.github.io/a/" target="_blank" rel="noopener noreferrer">点击查看1933的作品集</a></li>
-            <li>这里！<a href="https://hr1933.github.io/1933/" target="_blank" rel="noopener noreferrer">我的第一个 hello world! 页面</a></li>
-            <li>这里！<a href="sao.lei.game.html" target="_blank" rel="noopener noreferrer">极客扫雷</a></li>
-            <li>这里！<a href="SUPREME.GLORY.TO.1933.html" target="_blank" rel="noopener noreferrer">点此查看屏保演示</a></li>
-            <li>这里！<a href="octocat.html" target="_blank" rel="noopener noreferrer">点这里看章鱼猫</a></li>
-            <li>这里！<a href="Bingdu.html" target="_blank" rel="noopener noreferrer">看一场赛博发疯</a></li>
-            <li>这里！<a href="erjingzhi.html" target="_blank" rel="noopener noreferrer">点这里使用1933的二进制转换器</a></li>
         </ul>
+        <details>
+            <summary>这里！</summary>
+            <ul>
+                <li><a href="https://hr1933.github.io/a/" target="_blank" rel="noopener noreferrer">点击查看1933的作品集</a></li>
+                <li><a href="https://hr1933.github.io/1933/" target="_blank" rel="noopener noreferrer">我的第一个 hello world! 页面</a></li>
+                <li><a href="sao.lei.game.html" target="_blank" rel="noopener noreferrer">极客扫雷</a></li>
+                <li><a href="SUPREME.GLORY.TO.1933.html" target="_blank" rel="noopener noreferrer">点此查看屏保演示</a></li>
+                <li><a href="octocat.html" target="_blank" rel="noopener noreferrer">点这里看章鱼猫</a></li>
+                <li><a href="Bingdu.html" target="_blank" rel="noopener noreferrer">看一场赛博发疯</a></li>
+                <li><a href="erjingzhi.html" target="_blank" rel="noopener noreferrer">点这里使用1933的二进制转换器</a></li>
+            </ul>
+        </details>
 
         <p>也可以直接点击链接：<a href="https://github.com/hr1933/hr1933" target="_blank" rel="noopener noreferrer">https://github.com/hr1933/hr1933</a></p>
 
@@ -130,5 +147,35 @@
             <p style="margin: 6px 0 0;"><a href="https://hr1933.github.io/About-us/" target="_blank" rel="noopener noreferrer">MORE</a></p>
         </div>
     </div>
+
+    <audio id="bgm" src="bgm.mp3" loop preload="auto" playsinline></audio>
+    <script>
+    (() => {
+      const a = document.getElementById('bgm'), v = 0.32, d = 1800;
+      a.volume = 0;
+      const fade = () => {
+        a.muted = false;
+        a.volume = 0;
+        const t = Date.now(), id = setInterval(() => {
+          const p = Math.min((Date.now() - t) / d, 1);
+          a.volume = v * p;
+          if (p === 1) clearInterval(id);
+        }, 40);
+        a.play().catch(() => {});
+      };
+      const unlock = () => {
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(e => document.removeEventListener(e, unlock));
+        fade();
+      };
+      a.play().then(fade).catch(() => {
+        a.muted = true;
+        a.play().catch(() => {});
+        ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(e => document.addEventListener(e, unlock, { passive: true }));
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && a.paused) a.play().catch(() => {});
+      });
+    })();
+    </script>
 </body>
 </html>
